@@ -1,0 +1,8 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "id": 1, "name": "Villivakkam Lake — North", "health": 78, "risk": "low", "restoration": 68 }, "geometry": { "type": "Point", "coordinates": [80.2048,13.1116] } },
+    { "type": "Feature", "properties": { "id": 2, "name": "Villivakkam Lake — East", "health": 44, "risk": "medium", "restoration": 42 }, "geometry": { "type": "Point", "coordinates": [80.2092,13.1085] } },
+    { "type": "Feature", "properties": { "id": 3, "name": "Villivakkam Lake — South", "health": 22, "risk": "high", "restoration": 18 }, "geometry": { "type": "Point", "coordinates": [80.2053,13.1067] } }
+  ]
+}

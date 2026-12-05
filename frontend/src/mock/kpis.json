@@ -1,0 +1,11 @@
+{
+  "totalWaterbodies": 3124,
+  "healthyLakes": 1874,
+  "criticalLakes": 312,
+  "encroachments": 128,
+  "aiAlerts": 27,
+  "restorationProgress": 42,
+  "lakeHealthScore": 72,
+  "groundwaterIndex": 64,
+  "carbonImpact": 12340
+}

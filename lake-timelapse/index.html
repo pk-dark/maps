@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lake Time Machine</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div><p class="eyebrow">Historical satellite viewer</p><h1>Lake Time Machine</h1></div><form id="search-form"><label class="sr-only" for="search">Search a lake</label><input id="search" autocomplete="off" placeholder="Search for a lake, e.g. Lake Mead"><button>Search</button></form></header>
+  <main><section class="controls"><span>Explore a changing lake</span><div id="presets" class="presets"></div></section><section class="map-card"><div id="map" aria-label="Historical satellite map"></div><div id="capture-date" class="capture-date">Loading imagery archive…</div></section><section class="timeline"><div class="timeline-head"><div><p class="eyebrow">Wayback archive</p><h2 id="year-title">Loading years…</h2></div><button id="play" class="play" disabled>▶ Play</button></div><input id="scrubber" type="range" min="0" max="0" value="0" disabled aria-label="Imagery timeline"><div id="year-labels" class="year-labels"></div><p id="status" role="status">Downloading historical imagery release data…</p></section></main>
+  <footer>Satellite imagery: Esri World Imagery Wayback. Search: © OpenStreetMap contributors via Nominatim.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body></html>

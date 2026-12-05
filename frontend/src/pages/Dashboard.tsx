@@ -1,0 +1,29 @@
+import { Building2, Droplets, Leaf, Triangle, } from 'lucide-react'
+import EChart from '../components/charts/EChart'
+import MapView from '../components/map/MapView'
+import waterbodies from '../mock/waterbodies.json'
+
+const baseText = { color: '#94a3b8', fontFamily: 'Plus Jakarta Sans' }
+const spread = { grid:{left:35,right:12,top:34,bottom:28}, tooltip:{trigger:'axis'}, xAxis:{type:'category',data:['2020','2021','2022','2023','2024'],axisLabel:baseText,axisLine:{lineStyle:{color:'#243144'}}}, yAxis:{type:'value',axisLabel:baseText,splitLine:{lineStyle:{color:'#172235'}}}, series:[{type:'line',smooth:true,data:[290,350,320,360,300],symbolSize:6,lineStyle:{color:'#3ba4ff',width:2},itemStyle:{color:'#59b7ff'},areaStyle:{color:'rgba(24,113,220,.24)'}}] }
+const encroachment = { grid:{left:34,right:8,top:34,bottom:28}, xAxis:{type:'category',data:['Jun','Jul','Aug','Sep','Oct','Nov'],axisLabel:baseText,axisLine:{lineStyle:{color:'#243144'}}}, yAxis:{type:'value',axisLabel:baseText,splitLine:{lineStyle:{color:'#172235'}}}, series:[{type:'bar',data:[110,168,128,170,183,150],barWidth:20,itemStyle:{borderRadius:[2,2,0,0],color:'#4385e8'}}] }
+
+function Metric({ label, value, change, Icon, tone='cyan' }: {label:string;value:string;change:string;Icon:typeof Droplets;tone?:'cyan'|'red'|'yellow'|'green'}) {
+  const colors={cyan:'bg-cyan-500/15 text-cyan-300',red:'bg-rose-500/15 text-rose-400',yellow:'bg-amber-500/15 text-amber-300',green:'bg-emerald-500/15 text-emerald-300'}
+  return <div className="rounded-lg border border-slate-700/70 bg-[#0a1322] p-3 shadow-lg"><div className="flex gap-3"><span className={`grid h-11 w-11 place-items-center rounded-lg ${colors[tone]}`}><Icon size={22}/></span><div><p className="text-xs text-slate-300">{label}</p><p className="mt-1 text-2xl font-semibold text-white">{value}</p></div></div><p className="mt-2 pl-14 text-xs text-emerald-400">↑ {change} this month</p></div>
+}
+function Panel({ title, children, className='' }: {title:string;children:React.ReactNode;className?:string}) { return <section className={`rounded-lg border border-slate-700/70 bg-[#081322] ${className}`}><div className="border-b border-slate-800 px-4 py-3 text-sm font-semibold text-slate-100">{title}</div>{children}</section> }
+
+export default function Dashboard(){
+  return <div className="mx-auto max-w-[1600px] space-y-2">
+    <div className="grid gap-2 md:grid-cols-3 xl:grid-cols-6">
+      <Metric label="Total Waterbodies" value="24,318" change="8.2%" Icon={Droplets}/><Metric label="Encroachments Detected" value="1,248" change="15.7%" Icon={Building2} tone="red"/><Metric label="AI Alerts" value="236" change="23.5%" Icon={Triangle} tone="yellow"/><Metric label="Restoration Progress" value="68.4%" change="12.4%" Icon={Leaf} tone="green"/>
+      <div className="rounded-lg border border-slate-700/70 bg-[#0a1322] p-3"><p className="text-xs text-slate-300">Lake Health Index</p><div className="mt-2 flex items-center gap-3"><div className="grid h-12 w-12 place-items-center rounded-full border-4 border-emerald-400 border-l-emerald-900 text-sm text-emerald-300">72</div><span className="text-xs text-emerald-400">Good</span></div></div>
+      <div className="rounded-lg border border-slate-700/70 bg-[#0a1322] p-3"><p className="text-xs text-slate-300">Risk Score <span className="text-slate-500">(Avg)</span></p><p className="mt-2 text-2xl font-semibold">58</p><p className="mt-2 text-xs text-amber-300">Moderate Risk</p></div>
+    </div>
+    <div className="grid gap-2 xl:grid-cols-[minmax(0,1fr)_356px]">
+      <section className="overflow-hidden rounded-lg border border-slate-700/70 bg-[#081322]"><div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3"><b className="text-sm">Lake View — Villivakkam Lake, Chennai</b><span className="rounded bg-emerald-500/20 px-2 py-1 text-xs text-emerald-300">● Historical timeline</span></div><MapView geojson={waterbodies}/></section>
+      <div className="space-y-2"><Panel title="KINARA Copilot"><div className="p-3"><div className="rounded-lg bg-violet-950/50 p-3 text-sm leading-5 text-slate-200">Hello! I’m KINARA Copilot.<br/>I can help you analyze waterbodies, detect encroachments, generate reports, and provide restoration recommendations.</div><div className="mt-3 space-y-2">{['Summarize Lake Health','Generate Encroachment Report','Recommend Restoration Plan','Show High Risk Waterbodies'].map(x=><button key={x} className="block w-full rounded border border-blue-400/40 px-3 py-1.5 text-left text-xs text-blue-200 hover:bg-blue-500/10">{x}</button>)}</div><input className="mt-3 w-full rounded-md border border-violet-400/30 bg-violet-950/30 px-3 py-2 text-sm outline-none" placeholder="Ask me anything..."/></div></Panel><Panel title="AI Alerts"><div className="space-y-3 p-3 text-xs"><div><b className="text-rose-300">New Encroachment Detected</b><p className="text-slate-400">Hennur Lake, Bengaluru · 10 mins ago</p></div><div><b className="text-amber-300">High Risk Zone Expansion</b><p className="text-slate-400">Bellandur Lake, Bengaluru · 25 mins ago</p></div><div><b className="text-cyan-300">Water Level Decreasing</b><p className="text-slate-400">Varthur Lake, Bengaluru · 1 hour ago</p></div></div></Panel></div>
+    </div>
+    <div className="grid gap-2 lg:grid-cols-3"><Panel title="Water Spread Over Time"><EChart option={spread} style={{height:210}}/></Panel><Panel title="Encroachment Trend"><EChart option={encroachment} style={{height:210}}/></Panel><Panel title="Risk Distribution"><div className="flex h-[210px] items-center justify-center"><div className="grid h-32 w-32 place-items-center rounded-full border-[22px] border-emerald-500 border-t-rose-500 border-r-amber-400"><div className="text-center text-xl font-semibold">24,318<br/><span className="text-xs font-normal text-slate-400">Total</span></div></div></div></Panel></div>
+  </div>
+}
